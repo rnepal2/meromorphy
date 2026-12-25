@@ -2,7 +2,6 @@
 title: "Topological Protection in Skyrmions: How Strong Is It?"
 description: "Atomistic simulations of magnetic skyrmions reveal how topology, thermal fluctuations and the dynamics of electrical and magnetic excitations determine their stability."
 date: "Dec 25 2026"
-repoURL: "https://github.com/rnepal2/spin-textures/tree/360912ab4deb8e7c312a54fbe3ef809194a37214/research/skyrmion-dynamics/meromorphy"
 ---
 
 Magnetic skyrmions are localized, noncollinear spin textures that can exist in otherwise uniformly magnetized materials. Their small size and resistance to certain perturbations make them attractive for spintronic applications. Much of this interest stems from a property known as topological protection. To understand how robust a skyrmion actually is, it is worth distinguishing the mathematical origin of this protection from the physical mechanisms by which it can be overcome.
@@ -75,8 +74,6 @@ These observations illustrate why practical topological protection cannot be qua
 
 ---
 
-*Simulation details.* The [atomistic spin model](https://github.com/rnepal2/spin-textures/blob/360912ab4deb8e7c312a54fbe3ef809194a37214/src/atomistic.py) includes exchange, interfacial Dzyaloshinskii–Moriya interaction, uniaxial anisotropy and Zeeman energy with parameters inspired by [Pd/Fe/Ir(111)](https://doi.org/10.1038/ncomms9455). Spin dynamics follows the Landau–Lifshitz–Gilbert equation with thermal noise satisfying the fluctuation–dissipation relation. Selected outcomes were checked on lattices up to 96 × 96, with timesteps down to 0.5 fs and independent numerical integrators. The values reported are specific to this model and simulation protocol; they are not experimental switching thresholds.
-
-*Code and numerical evidence.* The [reproducibility package](https://github.com/rnepal2/spin-textures/tree/360912ab4deb8e7c312a54fbe3ef809194a37214/research/skyrmion-dynamics/meromorphy) includes the simulation drivers, data and scripts to regenerate the figures and videos.
+*Simulation details.* The atomistic spin model includes exchange, interfacial Dzyaloshinskii–Moriya interaction, uniaxial anisotropy and Zeeman energy with parameters inspired by [Pd/Fe/Ir(111)](https://doi.org/10.1038/ncomms9455). Spin dynamics follows the Landau–Lifshitz–Gilbert equation with thermal noise satisfying the fluctuation–dissipation relation. Selected outcomes were checked on lattices up to 96 × 96, with timesteps down to 0.5 fs and independent numerical integrators. The values reported are specific to this model and simulation protocol; they are not experimental switching thresholds. The simulation code and numerical data for the results presented here are available in the [Spin Textures repository](https://github.com/rnepal2/spin-textures/tree/360912ab4deb8e7c312a54fbe3ef809194a37214/research/skyrmion-dynamics/meromorphy).
 
 *AI use disclosure.* The author conceived the research idea and hypothesis and carried out the research and simulations iteratively with the assistance of OpenAI GPT-6.3 Astra.
