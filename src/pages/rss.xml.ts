@@ -1,25 +1,13 @@
 import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
+import { articlePath, publishedArticles } from "@lib/articles";
 import { HOME, SITE } from "@consts";
 
 type Context = {
   site: string
 }
 
-const collectionRoutes: Record<string, string> = {
-  blog: "residues",
-  projects: "artifacts",
-};
-
 export async function GET(context: Context) {
-  const blog = (await getCollection("blog"))
-  .filter(post => !post.data.draft);
-
-  const projects = (await getCollection("projects"))
-    .filter(project => !project.data.draft);
-
-  const items = [...blog, ...projects]
-    .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
+  const items = await publishedArticles();
 
   return rss({
     title: SITE.NAME,
@@ -29,7 +17,7 @@ export async function GET(context: Context) {
       title: item.data.title,
       description: item.data.description,
       pubDate: item.data.date,
-      link: `/${collectionRoutes[item.collection] || item.collection}/${item.id}/`,
+      link: articlePath(item),
     })),
   });
 }

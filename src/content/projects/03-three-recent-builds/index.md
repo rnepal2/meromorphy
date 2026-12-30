@@ -2,11 +2,12 @@
 title: "Recent Artifacts"
 description: "An interactive spin-texture atlas, a public myeloma landscape, and self-hosted product analytics."
 date: "Oct 08 2026"
+updated: "2026-10-10"
 ---
 
 ### Spin Texture Atlas
 
-An interactive atlas of magnetic spin textures and their topological charge. It lets you explore spin structures such as skyrmions, merons, and vortices, change their parameters, and compare the spin field with its charge density and total winding.
+An interactive atlas of magnetic spin textures and their topological charge. It lets you explore spin structures such as [skyrmions](/artifacts/04-topological-protection-in-skyrmions/), merons, and vortices, change their parameters, and compare the spin field with its charge density and total winding.
 
 The project pairs a React and Three.js visualization with an implementation of the texture generators and numerical topology calculations. It translates mathematical descriptions of spin textures into fields you can see and interact with.
 

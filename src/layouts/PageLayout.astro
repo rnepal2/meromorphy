@@ -3,6 +3,7 @@ import Head from "@components/Head.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import { SITE } from "@consts";
+import type { Article } from "@lib/articles";
 
 type Props = {
   title: string;
@@ -10,7 +11,7 @@ type Props = {
   image?: string;
   pageType?: "website" | "article" | "profile";
   schemaType?: "WebPage" | "CollectionPage" | "ContactPage" | "ProfilePage" | "BlogPosting" | "TechArticle";
-  publishedTime?: Date;
+  article?: Article;
 };
 
 const {
@@ -19,7 +20,7 @@ const {
   image,
   pageType = "website",
   schemaType = "WebPage",
-  publishedTime,
+  article,
 } = Astro.props;
 
 const documentTitle = Astro.url.pathname === "/"
@@ -37,7 +38,7 @@ const documentTitle = Astro.url.pathname === "/"
       image={image}
       pageType={pageType}
       schemaType={schemaType}
-      publishedTime={publishedTime}
+      article={article}
     />
   </head>
   <body>

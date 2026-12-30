@@ -26,7 +26,7 @@ const { Content } = await render(post);
   description={post.data.description}
   pageType="article"
   schemaType="BlogPosting"
-  publishedTime={post.data.date}
+  article={post}
 >
   <Container>
     {!post.data.bare && (
@@ -50,17 +50,21 @@ const { Content } = await render(post);
               </>
             )}
           </div>
-          {!post.data.hideTitle && (
+          {!post.data.interactive && (
             <h1 class="animate text-2xl font-semibold text-black dark:text-white">
               {post.data.title}
             </h1>
           )}
-          {post.data.hideTitle && <h1 class="sr-only">{post.data.title}</h1>}
         </div>
       </>
     )}
-    <article class:list={[post.data.bare ? "" : "prose-content", "animate"]}>
-      <Content />
+    <article class:list={[post.data.bare ? "" : "prose-content", "animate"]} data-interactive={post.data.interactive}>
+      {post.data.interactive ? (
+        <div data-transcript>
+          <h1 class="text-2xl">{post.data.title}</h1>
+          <Content />
+        </div>
+      ) : <Content />}
     </article>
   </Container>
 </PageLayout>

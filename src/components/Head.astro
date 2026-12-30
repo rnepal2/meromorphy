@@ -10,7 +10,8 @@ import lora400 from "@fontsource/lora/files/lora-latin-400-normal.woff2";
 import lora600 from "@fontsource/lora/files/lora-latin-600-normal.woff2";
 
 import { ClientRouter } from "astro:transitions";
-import { SITE, SOCIALS } from "@consts";
+import { AUTHOR, SITE, SOCIALS } from "@consts";
+import { type Article, articleReferences, markdownURL } from "@lib/articles";
 
 interface Props {
   title: string;
@@ -19,7 +20,7 @@ interface Props {
   image?: string;
   pageType?: "website" | "article" | "profile";
   schemaType?: "WebPage" | "CollectionPage" | "ContactPage" | "ProfilePage" | "BlogPosting" | "TechArticle";
-  publishedTime?: Date;
+  article?: Article;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -32,7 +33,7 @@ const {
   image = defaultImage,
   pageType = "website",
   schemaType = "WebPage",
-  publishedTime,
+  article,
 } = Astro.props;
 
 const imageURL = new URL(image, Astro.site);
@@ -41,7 +42,8 @@ const authorURL = new URL("/manifold/", Astro.site);
 const websiteID = new URL("/#website", Astro.site).href;
 const authorID = new URL("/manifold/#person", Astro.site).href;
 const pageID = `${canonicalURL.href}#webpage`;
-const publishedISO = publishedTime?.toISOString();
+const publishedISO = article?.data.date.toISOString();
+const modifiedISO = article?.data.updated?.toISOString();
 const topicKeywords = SITE.TOPICS.join(", ");
 const topicEntities = SITE.TOPICS.map((name) => ({
   "@type": "Thing",
@@ -59,9 +61,12 @@ const pageSchema = {
   inLanguage: "en-US",
   keywords: topicKeywords,
   about: topicEntities,
-  ...(pageType === "article" && {
+  ...(article && {
     headline: schemaTitle,
     datePublished: publishedISO,
+    dateModified: modifiedISO,
+    mainEntityOfPage: canonicalURL.href,
+    ...articleReferences(article),
     author: { "@id": authorID },
   }),
   ...(pageType === "profile" && {
@@ -89,7 +94,9 @@ const structuredData = {
       "@id": authorID,
       name: SITE.AUTHOR,
       url: authorURL.href,
-      knowsAbout: topicEntities,
+      description: AUTHOR.description,
+      knowsAbout: AUTHOR.expertise,
+      alumniOf: AUTHOR.universities.map(name => ({ "@type": "CollegeOrUniversity", name })),
       sameAs: SOCIALS.map((social) => social.HREF),
     },
     pageSchema,
@@ -145,6 +152,8 @@ const structuredData = {
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
+<link rel="describedby" type="text/plain" href="/llms.txt" />
+{article && <link rel="alternate" type="text/markdown" href={markdownURL(article)} />}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
@@ -167,6 +176,7 @@ const structuredData = {
 {isDefaultImage && <meta property="og:image:width" content="1200" />}
 {isDefaultImage && <meta property="og:image:height" content="540" />}
 {publishedISO && <meta property="article:published_time" content={publishedISO} />}
+{modifiedISO && <meta property="article:modified_time" content={modifiedISO} />}
 {pageType === "article" && <meta property="article:author" content={authorURL} />}
 
 <!-- Twitter -->
@@ -227,14 +237,7 @@ const structuredData = {
 
     bindInteractiveResidueMessages();
 
-    document.querySelectorAll(".interactive-residue-frame").forEach((frame) => {
-      if (frame.dataset.interactiveResidueBound) return;
-      frame.dataset.interactiveResidueBound = "true";
-      frame.addEventListener("load", () => {
-        syncInteractiveResidueTheme();
-        resizeInteractiveResidueFrame(frame);
-      });
-    });
+    document.querySelectorAll("article[data-interactive]").forEach(loadInteractiveResidue);
     syncInteractiveResidueTheme();
 
     window.matchMedia("(prefers-color-scheme: dark)")
@@ -252,10 +255,36 @@ const structuredData = {
     const animateElements = document.querySelectorAll(".animate");
 
     animateElements.forEach((element, index) => {
-      setTimeout(() => {
-        element.classList.add("show");
-      }, index * 150);
+      element.style.setProperty("--reveal-delay", index * 150 + "ms");
     });
+  }
+
+  function loadInteractiveResidue(article) {
+    // Keep the readable version if the embedded application fails to start.
+    const figure = document.createElement("figure");
+    figure.className = "interactive-residue not-prose";
+    figure.hidden = true;
+    const frame = document.createElement("iframe");
+    frame.className = "interactive-residue-frame";
+    frame.title = article.querySelector("h1").textContent;
+    frame.src = article.dataset.interactive;
+    frame.addEventListener("load", () => {
+      syncInteractiveResidueTheme();
+      revealInteractiveResidue(frame);
+    });
+    figure.setAttribute("aria-label", frame.title);
+    figure.append(frame);
+    article.append(figure);
+    delete article.dataset.interactive;
+  }
+
+  function revealInteractiveResidue(frame) {
+    const figure = frame.parentElement;
+    if (!figure?.hidden || !frame.contentDocument?.querySelector(".page-shell")) return;
+    // Moving a loaded iframe would reload it. Remove only the fallback.
+    figure.parentElement.querySelector("[data-transcript]")?.remove();
+    figure.hidden = false;
+    resizeInteractiveResidueFrame(frame);
   }
 
   function onScroll() {
@@ -333,11 +362,15 @@ function toggleTheme(dark) {
     if (event.data?.type !== "meromorphy:interactive-height") return;
 
     const height = Number(event.data.height);
-    if (!Number.isFinite(height) || height <= 0) return;
+    if (!Number.isFinite(height)) return;
 
     document.querySelectorAll(".interactive-residue-frame").forEach((frame) => {
       if (frame.contentWindow === event.source) {
-        frame.style.height = `${Math.max(320, Math.ceil(height))}px`;
+        if (frame.parentElement.hidden) {
+          revealInteractiveResidue(frame);
+        } else if (height > 0) {
+          frame.style.height = `${Math.max(320, Math.ceil(height))}px`;
+        }
       }
     });
   }
