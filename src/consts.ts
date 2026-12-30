@@ -37,6 +37,23 @@ export const ARTIFACTS: Metadata = {
     "Interactive projects and technical articles in data science, machine learning, artificial intelligence, and scientific computing.",
 };
 
+export const AUTHOR = {
+  description: "Rabindra Nepal is a scientist and data scientist working across physics, machine learning, generative AI, and innovation.",
+  expertise: [
+    "Physics",
+    "Computational spintronics",
+    "Magnetic skyrmions",
+    "Data science",
+    "Machine learning",
+    "Generative AI",
+  ],
+  universities: [
+    "University of Nebraska–Lincoln",
+    "Jawaharlal Nehru University",
+    "Tribhuvan University",
+  ],
+};
+
 export const MANIFOLD: Metadata = {
   TITLE: "Manifold",
   DESCRIPTION: "About Rabindra Nepal, a scientist and data scientist working across physics, machine learning, generative AI, and innovation.",

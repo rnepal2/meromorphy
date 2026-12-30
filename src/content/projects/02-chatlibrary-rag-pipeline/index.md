@@ -2,6 +2,7 @@
 title: "ChatLibrary: Applying RAG for Q&A on Proprietary Knowledge Base"
 description: "A RAG framework for building chatbot with a library of private data"
 date: "Jun 05 2025"
+updated: "2026-10-08"
 repoURL: "https://github.com/rnepal2/ChatLibrary"
 ---
 

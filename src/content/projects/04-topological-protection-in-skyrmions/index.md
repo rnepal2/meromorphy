@@ -4,7 +4,7 @@ description: "Atomistic simulations of magnetic skyrmions reveal how topology, t
 date: "Dec 25 2026"
 ---
 
-Magnetic skyrmions are localized, noncollinear spin textures that can exist in otherwise uniformly magnetized materials. Their small size and resistance to certain perturbations make them attractive for spintronic applications. Much of this interest stems from a property known as topological protection. To understand how robust a skyrmion actually is, it is worth distinguishing the mathematical origin of this protection from the physical mechanisms by which it can be overcome.
+Magnetic skyrmions are localized, noncollinear [spin textures](/artifacts/03-three-recent-builds/#spin-texture-atlas) that can exist in otherwise uniformly magnetized materials. Their small size and resistance to certain perturbations make them attractive for spintronic applications. Much of this interest stems from a property known as topological protection. To understand how robust a skyrmion actually is, it is worth distinguishing the mathematical origin of this protection from the physical mechanisms by which it can be overcome.
 
 ## Topological protection
 

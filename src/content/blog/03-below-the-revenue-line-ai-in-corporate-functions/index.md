@@ -44,7 +44,7 @@ The constraint shifts from intelligence to architecture.
 
 ## Modest Output, Meaningful Change
 
-In revenue-generating units, AI often manifests as visible acceleration: more leads processed, faster campaigns launched, shorter iteration cycles. In corporate functions, however, output remains bounded by governance. Approvals still require formal sign-off. Legal review remains necessary. Accountability cannot be automated away.
+In revenue-generating units, AI often manifests as visible acceleration: more leads processed, faster campaigns launched, shorter iteration cycles. In corporate functions, however, output remains [bounded by governance](/residues/04-agentic-corporate-functions-are-bounded-by-authority/). Approvals still require formal sign-off. Legal review remains necessary. Accountability cannot be automated away.
 
 Even within corporate functions, adoption is unlikely to proceed uniformly. Workflows centered on internal reporting, knowledge retrieval, policy summarization, or narrative drafting may move relatively quickly because their outputs can be reviewed and corrected without directly triggering consequential decisions. Other use cases will face a different threshold altogether. A finance team using generative AI to draft variance commentary for monthly business reviews occupies a meaningfully different risk posture from an HR team using AI to inform promotion, compensation, or restructuring decisions. The former primarily accelerates synthesis. The latter carries direct implications for fairness, legal exposure, and employee trust, and therefore demands a much higher standard of explainability, auditability, and oversight.
 
